@@ -11,11 +11,13 @@ VARIABLES
     , F                     \* the Frontier set
     , I                     \* is not initialized ?
     , S                     \* is safe
+    , CheckNeighbours       \* if true we check neighbours if false we check the frontier
 Init == K = {}
      /\ F = {}
      /\ I = TRUE                                         \* true during initialization only
      /\ S = TRUE
-vars == <<K, F, I, S>>
+     /\ CheckNeighbours \in {TRUE, FALSE}
+vars == <<K, F, I, S, CheckNeighbours>>
 
 TheUnsafeEnd == ~S /\ UNCHANGED vars
 TheSafeEnd == ~I /\ F = {} /\ UNCHANGED vars
@@ -30,7 +32,8 @@ Step ==
               K' = K \union N
             /\ F' = (F \ A) \union (N \ K)
             /\ I' = FALSE                                \* Any step deasserts the initialization phase
-            /\ (IF (S /\ \E c \in N : c \in Accepting) THEN S' = ~S ELSE UNCHANGED S)
+            /\ (IF (S /\ ((IF CheckNeighbours THEN N ELSE A) \intersect Accepting # {})) THEN S' = ~S ELSE UNCHANGED S)
+            /\ UNCHANGED CheckNeighbours
 Next == Step \/ TheSafeEnd \/ TheUnsafeEnd
 Spec == Init /\ [][Next]_vars
 FairSpec == Spec /\ WF_vars(Next)

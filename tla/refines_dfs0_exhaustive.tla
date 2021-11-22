@@ -10,7 +10,8 @@ ToSet(s) ==
 
 ExhaustiveSafety == INSTANCE safety_exhaustive
     WITH
-        F <- ToSet(F)
+        F <- ToSet(F),
+        CheckNeighbours <- TRUE
 
 ExhaustiveSafety_abs == ExhaustiveSafety!FairSpec
 THEOREM FairSpec => ExhaustiveSafety!FairSpec
