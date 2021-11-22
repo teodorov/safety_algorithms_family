@@ -1,0 +1,3 @@
+exhaustive = [](<>|exhaustivePred|) \/ (<>[] |unsafePred|)
+
+refinement = |Safety_abs|
