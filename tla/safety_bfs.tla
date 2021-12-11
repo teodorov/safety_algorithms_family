@@ -17,6 +17,8 @@ Init == K = {}
      /\ S = TRUE
 vars == <<K, F, I, S>>
 
+\* ASSUME Cardinality(Initial) = 2
+
 (***************************************************************************)
 (* A function is injective iff it maps each element in its domain to a     *)
 (* distinct element.                                                       *)

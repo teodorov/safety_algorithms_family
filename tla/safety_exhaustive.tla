@@ -1,5 +1,5 @@
 ---- MODULE safety_exhaustive ----
-EXTENDS TR, simple_nfa, TLC
+EXTENDS TR, simple_nfa, TLC, FiniteSets, Naturals
 
 CONSTANTS 
       Initial               \* a set of initial elements
@@ -50,6 +50,5 @@ whenInKnownUnsafeDetected == [] ((Accepting \intersect K # {}) => ( ~S))
 whenInKnownFatalyDetected == [] ((Accepting \intersect K # {}) => (<>[] ~S))
 
 ASSUME /\ Print (Reachable(R, Initial), TRUE)
-
 
 ==============================

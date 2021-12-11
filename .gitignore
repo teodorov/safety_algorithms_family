@@ -1,3 +1,6 @@
 **/*.out
 **/states
 **/obp2.app
+**/*.dvi
+**/*.tex
+**/*.pdf
